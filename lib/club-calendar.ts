@@ -1,799 +1,493 @@
 export type EventKind =
+  | "kickoff"
   | "hackathon"
-  | "drop"
-  | "review"
-  | "meeting"
-  | "chat"
+  | "talk"
   | "visit"
-  | "track"
-  | "study"
-  | "pause";
+  | "workshop"
+  | "career"
+  | "social"
+  | "academic";
 
-export type Place = "In person" | "Online" | "WhatsApp" | "Company office";
-
-export type LevelName = "Mild" | "Hot" | "Fire";
-
-export interface Level {
-  name: LevelName;
-  points: string[];
-}
-
-export interface Resource {
-  label: string;
-  href: string;
-}
-
-export interface PointGroup {
+export interface DetailSection {
   title: string;
   points: string[];
 }
 
-export interface ClubEvent {
+export interface ExternalHackathon {
+  name: string;
+  url: string;
+  description: string;
+  status: string;
+  deadline: string;
+  format: string;
+}
+
+export interface ScheduleItem {
   id: string;
-  start: string;
-  end?: string;
-  week?: number;
+  label: string;
+  short: string;
+  date: string;
   title: string;
   kind: EventKind;
-  place?: Place;
-  tentative?: boolean;
   summary: string;
-  groups?: PointGroup[];
-  levels?: Level[];
-  resources?: Resource[];
+  when?: string;
+  where?: string;
+  details?: DetailSection[];
+  note?: string;
+  hackathons?: ExternalHackathon[];
 }
 
 export interface Phase {
   id: string;
+  kicker: string;
   title: string;
-  range: string;
-  intro: string;
-  events: ClubEvent[];
+  date: string;
+  blurb: string;
 }
 
-export interface Book {
-  title: string;
-  author: string;
-  learn: string;
-  practice: string;
-  link?: Resource;
-}
+export const PARTNER_EMAIL = "tech.innovation.club@pau.edu.ng";
 
-export interface BookGroup {
-  title: string;
-  books: Book[];
-}
+export const TENTATIVE_NOTE = "* Tentative date. It can change.";
+
+export const PAU_CALENDAR_URL = "https://pau.edu.ng/life/calendar/";
+
+export const DATES_CHECKED = "27 Dec 2026";
 
 export const KIND_LABELS: Record<EventKind, string> = {
-  hackathon: "Mini hackathon",
-  drop: "Drop",
-  review: "Red Pen Week",
-  meeting: "Club meeting",
-  chat: "Live chat",
+  kickoff: "Welcome",
+  hackathon: "Hackathon",
+  talk: "Talk",
   visit: "Company visit",
-  track: "Break Tracks",
-  study: "Light week",
-  pause: "No TIC activity",
+  workshop: "Workshop",
+  career: "Opportunities",
+  social: "Community",
+  academic: "Academic",
 };
-
-export const LEVEL_GUIDE: { name: LevelName; meaning: string }[] = [
-  { name: "Mild", meaning: "You want to try it and learn the main idea this week." },
-  { name: "Hot", meaning: "You want to build it properly and learn how it works inside." },
-  {
-    name: "Fire",
-    meaning: "You want to go all the way and build it like the people who build it for real.",
-  },
-];
-
-export const LEVEL_RULES = [
-  "The level is how far you want to go this week. It is not how good you are.",
-  "You can pick a different level every week, and you can move up during the week.",
-  "All levels are shown together. Nobody is ranked.",
-  "You can use AI tools, but you must be able to explain every part of what you show.",
-];
 
 export const PHASES: Phase[] = [
   {
-    id: "semester-1",
-    title: "End of first semester",
-    range: "28 Nov to 17 Dec 2026",
-    intro: "One hackathon, one Drop, one showcase, then exams.",
-    events: [
-      {
-        id: "mini-hackathon-1",
-        start: "2026-11-28",
-        title: "Mini hackathon 1: An AI-first e-learning platform",
-        kind: "hackathon",
-        place: "In person",
-        tentative: true,
-        summary:
-          "Six hours at the whiteboard and the keyboard. We find what is wrong with the e-learning platform we use now, design a better one, and build as much as we can.",
-        groups: [
-          {
-            title: "How the six hours run",
-            points: [
-              "Hour 1: everyone lists the problems they have with the current platform. We pick the three worst.",
-              "Hour 2: we design at the board. Who uses it, what each person needs, what data we keep, and where AI helps.",
-              "We think about security and scale. Who can see which course? What happens when every student opens it the night before a deadline?",
-              "We cut the scope to one flow that we can finish from start to end.",
-              "Hours 3 to 5: we build.",
-              "Hour 6: we demo, and we say what we learned.",
-            ],
-          },
-        ],
-      },
-      {
-        id: "drop-1",
-        start: "2026-11-30",
-        end: "2026-12-04",
-        title: "Drop 1: Rich text composer",
-        kind: "drop",
-        place: "Online",
-        summary:
-          "Build a text box that shows bold, italic, lists and links while you type, like the message box in WhatsApp or Notion. It looks simple. It is one of the hardest parts of the web to build well.",
-        levels: [
-          {
-            name: "Mild",
-            points: [
-              "A text box with a Bold button and an Italic button that work on the selected text.",
-              "Typing **word** makes it bold. Typing *word* makes it italic.",
-              "The result can show in a second area under the box. Any library is allowed.",
-            ],
-          },
-          {
-            name: "Hot",
-            points: [
-              "One box only. The text changes in the same place you type.",
-              "The cursor stays in the right place after every change.",
-              "Undo and redo work, and pasted text comes in clean.",
-              "No editor library: no Lexical, TipTap, ProseMirror, Slate or Quill.",
-            ],
-          },
-          {
-            name: "Fire",
-            points: [
-              "Store the text as your own data, and draw the screen from that data.",
-              "Bold, italic, code, links and lists, with keyboard shortcuts.",
-              "Undo as a list of changes. Safe paste from Google Docs or Word.",
-              "It works with phone keyboards and with screen readers. No editor library.",
-            ],
-          },
-        ],
-        groups: [
-          {
-            title: "How to submit",
-            points: [
-              "Before the showcase on Fri 4 Dec, post a link that opens and the level you picked.",
-              "Add three lines: what you built, what was hard, and what you learned.",
-            ],
-          },
-        ],
-        resources: [
-          {
-            label: "MDN: contenteditable",
-            href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable",
-          },
-          { label: "MDN: Selection", href: "https://developer.mozilla.org/en-US/docs/Web/API/Selection" },
-          {
-            label: "MDN: beforeinput",
-            href: "https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event",
-          },
-          { label: "The ProseMirror guide (read for ideas)", href: "https://prosemirror.net/docs/guide/" },
-        ],
-      },
-      {
-        id: "chat-school",
-        start: "2026-12-02",
-        title: "Live chat: Is school really helping us?",
-        kind: "chat",
-        place: "WhatsApp",
-        tentative: true,
-        summary: "An honest talk about education, skills, and how to make what we learn in school useful.",
-        groups: [
-          {
-            title: "Questions to start the talk",
-            points: [
-              "Which course this semester made you better at something real? Which one did not?",
-              "What did you learn outside class this year that mattered more than a course?",
-              "How can we make what we learn in school useful?",
-              "What can TIC do that the school cannot?",
-            ],
-          },
-        ],
-      },
-      {
-        id: "showcase-1",
-        start: "2026-12-04",
-        title: "Showcase",
-        kind: "meeting",
-        place: "In person",
-        summary:
-          "Anyone who has been building something comes and shows it. It does not matter how far you got.",
-        groups: [
-          {
-            title: "About 3 minutes each",
-            points: ["What I am building.", "How far I got.", "What I learned while building it."],
-          },
-        ],
-      },
-      {
-        id: "chat-exams",
-        start: "2026-12-06",
-        title: "Live chat: Exam tips",
-        kind: "chat",
-        place: "WhatsApp",
-        summary:
-          "What has worked for us in exams. We are builders, and we also want to be excellent in class. We end by wishing everyone good luck.",
-        groups: [
-          {
-            title: "Questions",
-            points: [
-              "What study method has worked for you? What has not?",
-              "How do you plan revision when many papers are close together?",
-              "How do you use AI to study without letting it think for you?",
-              "How do you manage sleep, food and stress?",
-            ],
-          },
-        ],
-      },
-      {
-        id: "exams-1",
-        start: "2026-12-07",
-        end: "2026-12-17",
-        title: "First semester exams",
-        kind: "pause",
-        summary: "No TIC activity. Good luck.",
-      },
-    ],
+    id: "weeks",
+    kicker: "Weeks 1-12",
+    title: "Activity weeks",
+    date: "Mon 18 Jan - Sat 10 Apr*",
+    blurb: "One activity each week, from the welcome event to the games night.",
   },
   {
-    id: "break",
-    title: "The break",
-    range: "18 Dec 2026 to 17 Jan 2027",
-    intro: "Feedback on Drop 1, one light chat, and two weeks of focused practice.",
-    events: [
+    id: "study-period",
+    kicker: "Study period",
+    title: "No TIC activities",
+    date: "Mon 12 - Fri 30 Apr*",
+    blurb: "PAU lectures continue. TIC pauses so members can focus on classes and exam prep.",
+  },
+  {
+    id: "week-13",
+    kicker: "Week 13",
+    title: "Revision week",
+    date: "Mon 3 - Fri 7 May*",
+    blurb: "Lecture-free. Everyone prepares for exams.",
+  },
+  {
+    id: "exams",
+    kicker: "Weeks 14-15",
+    title: "Exams",
+    date: "Sat 8 - Fri 21 May*",
+    blurb: "Two weeks of second semester exams.",
+  },
+  {
+    id: "pau-tech-expo",
+    kicker: "Week after exams",
+    title: "PAU Tech Expo",
+    date: "Mon 24 - Wed 26 May*",
+    blurb: "A major hackathon, talks and product pitches. At most 3 days.",
+  },
+];
+
+export const DEVPOST_HACKATHONS: ExternalHackathon[] = [
+  {
+    name: "AGENTRA 2K26",
+    url: "https://agentra-2k26.devpost.com/",
+    description:
+      "Build autonomous AI agents that think, collaborate and act on real-world problems. Online and open to students worldwide.",
+    status: "Open now",
+    deadline: "Deadline 12 Feb 2027*",
+    format: "Online",
+  },
+  {
+    name: "DeveloperWeek 2027 Hackathon",
+    url: "https://developerweek-2027-hackathon.devpost.com/",
+    description:
+      "A challenge-driven hackathon with AI, IoT and enterprise tracks, held online and in person in Santa Clara, California.",
+    status: "Opens 25 Jan 2027*",
+    deadline: "Deadline 11 Feb 2027*",
+    format: "Online and in person",
+  },
+  {
+    name: "GNEC Hackathon 2027 Winter",
+    url: "https://gnec-hackathon-2027-winter.devpost.com/",
+    description:
+      "Build a project around the UN Sustainable Development Goals and compete for NGO internships and prizes. Online and open to students.",
+    status: "Opens 26 Jan 2027*",
+    deadline: "Deadline 26 Mar 2027*",
+    format: "Online",
+  },
+];
+
+export const ACTIVITY_WEEKS: ScheduleItem[] = [
+  {
+    id: "week-1",
+    label: "Week 1",
+    short: "Publicity and welcome event",
+    date: "Mon 18 - Fri 22 Jan*",
+    title: "Publicity, Advertising, and Welcome Event",
+    kind: "kickoff",
+    where: "Virtual welcome event",
+    summary:
+      "We publicise the new semester and brief members on the hackathons ahead. Then we host a virtual welcome event for new and returning members. The event doubles as a hackathon primer: how teams work, how to pick a hackathon and how to prepare for Week 2.",
+    details: [
       {
-        id: "red-pen-1",
-        start: "2026-12-18",
-        end: "2026-12-23",
-        title: "Red Pen Week: Rich text composer",
-        kind: "review",
-        place: "Online",
-        summary:
-          "We review the Drop 1 entries and post the feedback in the group. We also share a full solution and explain each design decision. You can post any other project for feedback too.",
-        groups: [
-          {
-            title: "Every review answers three questions",
-            points: [
-              "What is good here?",
-              "What should you change, and why?",
-              "What is one thing to learn next?",
-            ],
-          },
+        title: "What happens in Week 1",
+        points: [
+          "Publicity and advertising for the new semester.",
+          "A briefing on the upcoming hackathons and what to expect.",
+          "A virtual welcome event for new and returning members.",
+          "A hackathon primer: how teams work, how to choose a hackathon and how to prepare.",
         ],
       },
       {
-        id: "chat-highlights",
-        start: "2026-12-28",
-        title: "Live chat: Our tech highlights of the year",
-        kind: "chat",
-        place: "WhatsApp",
-        summary: "A light, friendly talk about the tech that stood out for us this year.",
-        groups: [
-          {
-            title: "Questions",
-            points: [
-              "What tech news or product stood out for you this year?",
-              "What did you build or learn this year that you are proud of?",
-              "What do you want to learn in 2027?",
-            ],
-          },
+        title: "How to join",
+        points: [
+          "The welcome event is virtual. The link and time will be shared with members.",
+          "Bring a laptop and a few problems you would like to solve.",
+          "Come with people you would like to work with in Week 2.",
         ],
       },
+    ],
+    hackathons: DEVPOST_HACKATHONS,
+  },
+  {
+    id: "week-2",
+    label: "Week 2",
+    short: "Global hackathon",
+    date: "Mon 25 - Fri 29 Jan*",
+    title: "Global Hackathon Participation",
+    kind: "hackathon",
+    where: "Online",
+    summary:
+      "We take part in an external global hackathon. Members form several club teams, for example TIC 1, TIC 2 and TIC 3, and work together on solutions to real-world problems.",
+    details: [
       {
-        id: "break-tracks",
-        start: "2027-01-04",
-        end: "2027-01-15",
-        title: "Break Tracks: Book Track and Project Track",
-        kind: "track",
-        place: "Online",
-        summary:
-          "Pick one track. Give it two hours a day, Monday to Friday, and post your progress in the group every day. You can start early, from Mon 21 Dec.",
-        groups: [
-          {
-            title: "The two tracks",
-            points: [
-              "Book Track: pick one book and practise what it teaches. The goal is not to finish the book. The goal is to understand a few ideas deeply.",
-              "Project Track: work on the idea you could not get to because of school.",
-              "Your daily posts help us choose the awards on Fri 22 Jan.",
-            ],
-          },
+        title: "How it works",
+        points: [
+          "Pick a hackathon from the Week 1 list, or bring one you found on Devpost.",
+          "Form teams of club members. Examples: TIC 1, TIC 2, TIC 3.",
+          "Choose a real-world problem and build a working solution during the week.",
+          "Submit on Devpost before the hackathon deadline and share your progress with the club.",
         ],
       },
     ],
   },
   {
-    id: "semester-2",
-    title: "Second semester",
-    range: "18 Jan to 2 Apr 2027",
-    intro: "Two Drops, two hackathons, a company visit, and talks that go deep.",
-    events: [
+    id: "week-3",
+    label: "Week 3",
+    short: "Cybersecurity briefing",
+    date: "Mon 1 - Fri 5 Feb*",
+    title: "Cybersecurity Briefing",
+    kind: "talk",
+    summary:
+      "An overview of the cybersecurity space and the opportunities in it. We look at the current AI landscape and how AI is transforming security. The session is open to club members and to potential external sponsors and collaborators.",
+    details: [
       {
-        id: "welcome-back",
-        start: "2027-01-22",
-        week: 1,
-        title: "Welcome back and awards",
-        kind: "meeting",
-        place: "In person",
-        summary:
-          "A light meeting. We welcome everyone back and give awards to the people who stood out during the break.",
-      },
-      {
-        id: "drop-2",
-        start: "2027-01-25",
-        end: "2027-01-31",
-        week: 2,
-        title: 'Drop 2: How "Sign in with Google" works',
-        kind: "drop",
-        place: "Online",
-        summary:
-          "When you click \"Sign in with Google\", the website never sees your Google password. Google tells the website who you are. The rules for this are called OAuth. Find out how it really works.",
-        levels: [
-          {
-            name: "Mild",
-            points: [
-              "Add Sign in with Google to a small app with a ready tool, for example Firebase Authentication, Auth.js or Clerk.",
-              "Draw every step on paper, from the click to \"you are signed in\".",
-            ],
-          },
-          {
-            name: "Hot",
-            points: [
-              "No sign-in library. Do every step yourself with plain web requests.",
-              "Check the state value, swap the code for tokens, and check the ID token.",
-              "Make your own safe login cookie and a sign-out that works. Add PKCE.",
-            ],
-          },
-          {
-            name: "Fire",
-            points: [
-              "Be Google: build \"Sign in with TIC\", a small sign-in service that another member's app can use.",
-              "Then attack it. Remove the state check, remove PKCE, allow any return address, and show each fix.",
-            ],
-          },
-        ],
-        resources: [
-          { label: "OAuth Playground", href: "https://www.oauth.com/playground/" },
-          { label: "OAuth 2.0 Simplified, Aaron Parecki", href: "https://www.oauth.com/" },
-          {
-            label: "Google: OAuth 2.0 for Web Server Applications",
-            href: "https://developers.google.com/identity/protocols/oauth2/web-server",
-          },
+        title: "Who it is for",
+        points: [
+          "Club members who want to understand the security field.",
+          "Potential external sponsors and collaborators who want to work with TIC on security.",
         ],
       },
       {
-        id: "internships",
-        start: "2027-01-29",
-        week: 2,
-        title: "How internships work, and how to use AI to get one",
-        kind: "meeting",
-        place: "In person",
-        summary:
-          "How internships work, what the excos learned from their own internships, and how to use AI to improve your chances of getting a top internship, in Nigeria or abroad.",
-      },
-      {
-        id: "red-pen-2",
-        start: "2027-02-01",
-        end: "2027-02-05",
-        week: 3,
-        title: "Red Pen Week: Sign in with Google",
-        kind: "review",
-        place: "Online",
-        summary: "Feedback on the Drop 2 entries. You can post any other project for feedback too.",
-      },
-      {
-        id: "thinking",
-        start: "2027-02-05",
-        week: 3,
-        title: "How great builders think",
-        kind: "meeting",
-        place: "In person",
-        summary:
-          "First principles thinking, systems thinking and higher-order thinking, with real case studies: Elon Musk, Ivan Sutherland, John Carmack and Edsger Dijkstra.",
-        groups: [
-          {
-            title: "Three ways of thinking",
-            points: [
-              "First principles thinking: break a problem down to the facts you know are true, then build up from there.",
-              "Systems thinking: look at all the parts together and how they affect each other.",
-              "Higher-order thinking: follow the effects of a decision past the first result. Ask \"and then what?\"",
-            ],
-          },
-          { title: "Book to read", points: ["Thinking, Fast and Slow, by Daniel Kahneman."] },
+        title: "What we cover",
+        points: [
+          "The cybersecurity space and where the opportunities are.",
+          "The AI landscape and how AI is transforming security.",
+          "How attackers and defenders both use AI.",
         ],
       },
+    ],
+  },
+  {
+    id: "week-4",
+    label: "Week 4",
+    short: "Cybersecurity hackathon",
+    date: "Mon 8 - Fri 12 Feb*",
+    title: "Cybersecurity Hackathon",
+    kind: "hackathon",
+    summary:
+      "A practical, internal hackathon that builds on the Week 3 briefing. You work hands-on with vulnerable target systems: finding weak points, finding exploits and breaking down security problems.",
+    details: [
       {
-        id: "thinking-drop",
-        start: "2027-02-08",
-        end: "2027-02-12",
-        week: 4,
-        title: "Thinking Drop: Security in the age of AI",
-        kind: "drop",
-        place: "Online",
-        summary:
-          "Every PAU student now has an AI assistant that can read their school email and send messages for them. What can go wrong, and how do we make it safe? Pick one way of thinking and break the problem down.",
-        levels: [
-          { name: "Mild", points: ["A one-page breakdown or a drawing."] },
-          {
-            name: "Hot",
-            points: [
-              "The breakdown, plus a small AI assistant with one tool.",
-              "Show a prompt injection: a hidden instruction that makes the AI do something you did not ask.",
-            ],
-          },
-          {
-            name: "Fire",
-            points: [
-              "All of that, plus a defence.",
-              "Test it with 10 attacks, and report which ones got through.",
-            ],
-          },
+        title: "What you will do",
+        points: [
+          "Test vulnerable target systems in a controlled lab set up by TIC.",
+          "Find weak points and exploits.",
+          "Break each security problem down and explain how to fix it.",
+          "Compare findings with other teams at the end of the week.",
         ],
       },
+    ],
+    note: "Only test systems provided for the event. Never test a system without permission.",
+  },
+  {
+    id: "week-5",
+    label: "Week 5",
+    short: "Industry company visit",
+    date: "Mon 15 - Fri 19 Feb*",
+    title: "Industry Company Visit",
+    kind: "visit",
+    when: "Saturday 20 Feb 2027*",
+    where: "On site at a major tech company",
+    summary:
+      "A field visit to a major tech company to see how real teams work and how technology products are built and run. We keep the company name hidden until the visit is officially confirmed.",
+    details: [
       {
-        id: "share-breakdowns",
-        start: "2027-02-12",
-        week: 4,
-        title: "Share your breakdowns",
-        kind: "meeting",
-        place: "In person",
-        summary: "A short meeting. Some people show their breakdown or their attack, and we talk about which defences worked.",
-      },
-      {
-        id: "mini-hackathon-2",
-        start: "2027-02-20",
-        week: 5,
-        title: "Mini hackathon 2: Build a small LLM",
-        kind: "hackathon",
-        place: "In person",
-        tentative: true,
-        summary:
-          "Build a small language model that answers a few questions with little training data, and understand every step of how LLMs work.",
-        groups: [
-          {
-            title: "The full process, at the board",
-            points: [
-              "Collect the text, cut it into tokens, and turn each token into numbers.",
-              "The transformer: each token looks at the tokens before it to decide what matters.",
-              "Training: predict the next token, measure the error, adjust, repeat.",
-              "Generation, and how ChatGPT goes further.",
-            ],
-          },
-        ],
-        levels: [
-          { name: "Mild", points: ["Train a model that predicts the next letter on a small text, and make it write."] },
-          {
-            name: "Hot",
-            points: ["Write a small transformer and your own tokenizer. Train it on question and answer pairs."],
-          },
-          {
-            name: "Fire",
-            points: [
-              "Compare your model with a small open model that you fine-tune, then add a search step. Explain why each one wins or loses.",
-            ],
-          },
-        ],
-        resources: [
-          { label: "What's in a Token? (Molly Rocket)", href: "https://www.youtube.com/watch?v=aQvSG8paVjM" },
-          {
-            label: "Deep Dive into LLMs like ChatGPT (Andrej Karpathy)",
-            href: "https://www.youtube.com/watch?v=7xTGNNLPyMI",
-          },
-          {
-            label: "Let's build GPT from scratch (Andrej Karpathy)",
-            href: "https://www.youtube.com/watch?v=kCc8FmEb1nY",
-          },
+        title: "What to expect",
+        points: [
+          "A field visit to a major tech company.",
+          "A look at how real teams and operations work day to day.",
+          "Time to ask questions and meet the people doing the work.",
         ],
       },
+    ],
+    note: "Company name and visit date to be confirmed.*",
+  },
+  {
+    id: "week-6",
+    label: "Week 6",
+    short: "Tech positioning webinar",
+    date: "Mon 22 - Fri 26 Feb*",
+    title: "Positioning Yourself in Tech Webinar",
+    kind: "talk",
+    where: "Online",
+    summary:
+      "A practical webinar on positioning yourself in the modern tech ecosystem. Learn how to use AI to accelerate your reach, open doors and secure opportunities.",
+    details: [
       {
-        id: "company-visit",
-        start: "2027-02-27",
-        week: 6,
-        title: "Company visit",
-        kind: "visit",
-        place: "Company office",
-        tentative: true,
-        summary:
-          "We visit a company that ships software to very many people, and see how the work really happens. Company to be announced.",
-      },
-      {
-        id: "tests",
-        start: "2027-03-01",
-        end: "2027-03-05",
-        week: 7,
-        title: "Tests week",
-        kind: "pause",
-        summary: "No TIC activity. Start the semester well in class.",
-      },
-      {
-        id: "banking",
-        start: "2027-03-12",
-        week: 8,
-        title: "How banking software works",
-        kind: "meeting",
-        place: "In person",
-        summary:
-          "What really happens when you send ₦5,000 to a friend at another bank, step by step, as simply as possible.",
-        groups: [
-          {
-            title: "What we cover",
-            points: [
-              "How your bank checks you, and how it finds your friend's name.",
-              "The ledger: every change is written two times, and both sides must balance.",
-              "How the money moves between banks, and how banks settle later.",
-              "Why \"debited but not credited\" happens, and how reversals work.",
-            ],
-          },
+        title: "What you will learn",
+        points: [
+          "Where you fit in the modern tech ecosystem and how to position yourself.",
+          "How to use AI to speed up your work and reach more people.",
+          "How to open doors and secure opportunities.",
+          "Practical steps to take after the webinar.",
         ],
       },
+    ],
+  },
+  {
+    id: "week-7",
+    label: "Week 7",
+    short: "Hardware deep dive",
+    date: "Mon 1 - Fri 5 Mar*",
+    title: "Hardware Deep Dive",
+    kind: "workshop",
+    summary:
+      "A first-principles workshop on hardware fundamentals, built to be hands-on and exciting instead of dry theory. We are also exploring partner collaborations for this session.",
+    details: [
       {
-        id: "niche-topic",
-        start: "2027-03-15",
-        end: "2027-03-19",
-        week: 9,
-        title: "Learn one niche topic",
-        kind: "study",
-        place: "Online",
-        summary:
-          "Pick one topic that few people know and learn it this week. On Friday, post five sentences and one example in the group.",
-        groups: [
-          {
-            title: "Topic ideas",
-            points: [
-              "Formal verification: proving with maths that a program is correct.",
-              "CRDTs: how two people edit the same document at once.",
-              "Unicode, DNS, B-trees, public key cryptography or garbage collection.",
-            ],
-          },
+        title: "What to expect",
+        points: [
+          "Hardware fundamentals explained from first principles.",
+          "Hands-on work instead of dry theory.",
+          "A practical look at how hardware and software meet.",
+          "Potential partner collaborations for the session.",
         ],
       },
+    ],
+  },
+  {
+    id: "week-8",
+    label: "Week 8",
+    short: "Zero-AI hackathon",
+    date: "Mon 8 - Fri 12 Mar*",
+    title: "Zero-AI Hackathon",
+    kind: "hackathon",
+    when: "Saturday 13 Mar 2027*, 7:00 AM - 7:00 PM",
+    summary:
+      "A twelve-hour hackathon where you build everything yourself, from scratch, with no AI tools allowed. The theme is to be confirmed, and prize money is awarded to the top builds.",
+    details: [
       {
-        id: "mini-hackathon-3",
-        start: "2027-03-20",
-        week: 9,
-        title: "Mini hackathon 3: Build an AI agent from zero",
-        kind: "hackathon",
-        place: "In person",
-        tentative: true,
-        summary:
-          "Build an AI agent with no agent framework, so that we understand every part. An agent is a model plus a harness: the program that gives the model tools, runs them, and sends the results back.",
-        levels: [
-          { name: "Mild", points: ["A loop that talks to a model and has one tool, for example a calculator."] },
-          {
-            name: "Hot",
-            points: ["Three or more tools, including read a file and write a file. It asks you before it changes anything."],
-          },
-          {
-            name: "Fire",
-            points: [
-              "A tool that runs commands in a safe sandbox, a way to shorten long conversations, and 10 test tasks to measure it.",
-            ],
-          },
-        ],
-        resources: [
-          { label: "How to Build an Agent (Thorsten Ball)", href: "https://ampcode.com/how-to-build-an-agent" },
-          {
-            label: "Building effective agents (Anthropic)",
-            href: "https://www.anthropic.com/engineering/building-effective-agents",
-          },
+        title: "Rules",
+        points: [
+          "No AI tools of any kind are allowed.",
+          "You build everything yourself from scratch.",
+          "The theme is to be confirmed.*",
+          "Prize money is awarded to the top builds.",
         ],
       },
+    ],
+    note: "Theme to be confirmed.*",
+  },
+  {
+    id: "week-9",
+    label: "Week 9",
+    short: "AI company visit",
+    date: "Mon 15 - Fri 19 Mar*",
+    title: "AI Company Exposure Visit",
+    kind: "visit",
+    where: "Company to be confirmed*",
+    summary:
+      "An on-site visit to a company that is actively building AI products in Nigeria. See how AI products go from idea to real-world use. The company is to be confirmed.",
+    details: [
       {
-        id: "red-pen-3",
-        start: "2027-03-22",
-        end: "2027-03-25",
-        week: 10,
-        title: "Red Pen Week: AI agents",
-        kind: "review",
-        place: "Online",
-        summary: "Feedback on the agents from Mini hackathon 3. There is no Friday meeting this week because of Good Friday.",
+        title: "What to expect",
+        points: [
+          "An on-site visit to an AI company in Nigeria.",
+          "How real AI products are developed, tested and shipped.",
+          "Time to ask questions and meet the team.",
+        ],
       },
+    ],
+    note: "Company and visit date to be confirmed.*",
+  },
+  {
+    id: "week-10",
+    label: "Week 10",
+    short: "Virtual AMA with a CEO",
+    date: "Mon 22 - Fri 26 Mar*",
+    title: "Virtual AMA with a Top CEO",
+    kind: "talk",
+    where: "Online",
+    summary:
+      "A virtual Ask Me Anything with a top tech CEO, likely based in San Francisco. Members are briefed in advance so they can come with good questions.",
+    details: [
       {
-        id: "showcase-2",
-        start: "2027-04-02",
-        week: 11,
-        title: "Showcase: Everything we built this semester",
-        kind: "meeting",
-        place: "In person",
-        summary: "Show anything you built since January: Drop entries, hackathon builds, or your own projects.",
+        title: "How to prepare",
+        points: [
+          "Members get a short briefing on the CEO and their company before the session.",
+          "Prepare two or three questions in advance.",
+          "The session is hosted online and is open to club members.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "week-11",
+    label: "Week 11",
+    short: "Opportunities spree",
+    date: "Mon 29 Mar - Fri 2 Apr*",
+    title: "Opportunities Spree",
+    kind: "career",
+    summary:
+      "We collect opportunities for every domain in one place: learning resources, internships and people to reach out to for mentorship or internships. The goal is to help every member spot opportunities and act on them.",
+    details: [
+      {
+        title: "What you will get",
+        points: [
+          "Learning resources for your domain, from starter to advanced.",
+          "Internship openings and programmes to apply for.",
+          "People to reach out to for mentorship or internships.",
+          "Tips on how to reach out and follow up.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "week-12",
+    label: "Week 12",
+    short: "Party and games night",
+    date: "Mon 5 - Fri 9 Apr*",
+    title: "Party and Games Night",
+    kind: "social",
+    when: "Saturday 10 Apr 2027*",
+    summary:
+      "A party and games night to close the activity weeks: all sorts of games and a lot of fun with the club. Likely 4 to 5 hours on the Saturday of that week.",
+    details: [
+      {
+        title: "What to expect",
+        points: [
+          "All sorts of games, from board games to party games.",
+          "A relaxed night with club members after the activity weeks.",
+          "Likely 4 to 5 hours on Saturday 10 Apr 2027*.",
+        ],
       },
     ],
   },
 ];
 
-export const BOOK_GROUPS: BookGroup[] = [
+export const EXAM_SEASON: ScheduleItem[] = [
   {
-    title: "How computers work",
-    books: [
-      {
-        title: "Code: The Hidden Language of Computer Hardware and Software",
-        author: "Charles Petzold",
-        learn: "How a computer works, from switches to programs.",
-        practice: "Build the circuits from each chapter in NandGame.",
-      },
-      {
-        title: "The Elements of Computing Systems",
-        author: "Noam Nisan and Shimon Schocken",
-        learn: "Build a computer, from logic gates to a simple program.",
-        practice: "Do the project at the end of each chapter.",
-        link: { label: "Free course and tools", href: "https://www.nand2tetris.org/" },
-      },
-      {
-        title: "Operating Systems: Three Easy Pieces",
-        author: "Remzi and Andrea Arpaci-Dusseau",
-        learn: "How an operating system runs many programs at once.",
-        practice: "Do the homework programs at the end of each chapter.",
-        link: { label: "Free to read online", href: "https://pages.cs.wisc.edu/~remzi/OSTEP/" },
-      },
-      {
-        title: "Programming from the Ground Up",
-        author: "Jonathan Bartlett",
-        learn: "Assembly language, the language closest to the computer.",
-        practice: "Write and run every example yourself.",
-        link: { label: "Free to read online", href: "https://savannah.nongnu.org/projects/pgubook/" },
-      },
-    ],
+    id: "study-period",
+    label: "Study period",
+    short: "No TIC activities",
+    date: "Mon 12 - Fri 30 Apr*",
+    title: "Lectures continue, no TIC activities",
+    kind: "academic",
+    summary:
+      "PAU lectures run until Fri 30 Apr*, which leaves three more weeks of classes after Week 12. TIC pauses activities in this period so members can focus on classes, projects and exam preparation.",
+    note: "PAU lectures run through this period.*",
   },
   {
-    title: "Writing good software",
-    books: [
-      {
-        title: "The Pragmatic Programmer",
-        author: "David Thomas and Andrew Hunt",
-        learn: "Good habits of a programmer.",
-        practice: "Use one tip each day on your own project.",
-      },
-      {
-        title: "A Philosophy of Software Design",
-        author: "John Ousterhout",
-        learn: "How to keep code simple as it grows.",
-        practice: "Each day, make one part of your own project simpler.",
-      },
-      {
-        title: "Grokking Algorithms",
-        author: "Aditya Bhargava",
-        learn: "Data structures and algorithms, with many pictures.",
-        practice: "Write each algorithm yourself, then solve two problems with it.",
-      },
-      {
-        title: "Designing Data-Intensive Applications",
-        author: "Martin Kleppmann",
-        learn: "How big systems store and move data.",
-        practice: "Build a small version of each idea, for example a key-value store that writes to a log file.",
-      },
-      {
-        title: "Crafting Interpreters",
-        author: "Robert Nystrom",
-        learn: "How a programming language works.",
-        practice: "Build the language, chapter by chapter.",
-        link: { label: "Free to read online", href: "https://craftinginterpreters.com/" },
-      },
-    ],
+    id: "week-13",
+    label: "Week 13",
+    short: "Revision week",
+    date: "Mon 3 - Fri 7 May*",
+    title: "Lecture-free week: exam preparation",
+    kind: "academic",
+    summary: "PAU revision week is lecture-free. TIC holds no activities. Everyone prepares for exams.",
+    note: "Official PAU revision week.*",
   },
   {
-    title: "The web",
-    books: [
-      {
-        title: "Eloquent JavaScript",
-        author: "Marijn Haverbeke",
-        learn: "JavaScript, from the start.",
-        practice: "Do the exercises at the end of each chapter.",
-        link: { label: "Free to read online", href: "https://eloquentjavascript.net/" },
-      },
-      {
-        title: "Web Browser Engineering",
-        author: "Pavel Panchekha and Chris Harrelson",
-        learn: "How a browser works, by building one.",
-        practice: "Build the browser, chapter by chapter.",
-        link: { label: "Free to read online", href: "https://browser.engineering/" },
-      },
-      {
-        title: "High Performance Browser Networking",
-        author: "Ilya Grigorik",
-        learn: "How the internet carries a web page to you.",
-        practice: "Measure your own website with the browser's developer tools and make it faster.",
-        link: { label: "Free to read online", href: "https://hpbn.co/" },
-      },
-    ],
-  },
-  {
-    title: "Security",
-    books: [
-      {
-        title: "Real-World Bug Hunting",
-        author: "Peter Yaworski",
-        learn: "Web security problems from real reports.",
-        practice: "Practise each type of problem in the free PortSwigger Web Security Academy.",
-      },
-      {
-        title: "Hacking: The Art of Exploitation",
-        author: "Jon Erickson",
-        learn: "Security at the level of memory and machine code.",
-        practice: "Run every example in a virtual machine.",
-      },
-    ],
-  },
-  {
-    title: "AI, games, hardware and design",
-    books: [
-      {
-        title: "Build a Large Language Model (From Scratch)",
-        author: "Sebastian Raschka",
-        learn: "How an LLM works, by building one. Good preparation for Mini hackathon 2.",
-        practice: "Write the code of each chapter yourself.",
-      },
-      {
-        title: "Game Programming Patterns",
-        author: "Robert Nystrom",
-        learn: "How games are built inside.",
-        practice: "Build a small game that uses each pattern.",
-        link: { label: "Free to read online", href: "https://gameprogrammingpatterns.com/" },
-      },
-      {
-        title: "Making Embedded Systems",
-        author: "Elecia White",
-        learn: "How software runs on small devices.",
-        practice: "Build the examples in a free online simulator such as Wokwi.",
-      },
-      {
-        title: "The Design of Everyday Things",
-        author: "Don Norman",
-        learn: "Why some things are easy to use and some are not.",
-        practice: "Each day, redesign one screen or object that annoys you.",
-      },
-    ],
+    id: "exams",
+    label: "Weeks 14-15",
+    short: "Exams",
+    date: "Sat 8 - Fri 21 May*",
+    title: "Second Semester Exams",
+    kind: "academic",
+    summary: "Two weeks of exams. No TIC activities. Good luck.",
+    note: "Official PAU exam window.*",
   },
 ];
 
-const LAGOS_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" });
-const WEEKDAY = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" });
-const MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+export const TECH_EXPO: ScheduleItem = {
+  id: "pau-tech-expo",
+  label: "Week after exams",
+  short: "PAU Tech Expo",
+  date: "Mon 24 - Wed 26 May*",
+  title: "PAU Tech Expo",
+  kind: "hackathon",
+  where: "Venue to be announced*",
+  summary:
+    "A major hackathon one week after exams, with about 1,000 participants. Expect lots of events and talks, plus product pitches from attendees. The expo runs for a maximum of 3 days.",
+  details: [
+    {
+      title: "What to expect",
+      points: [
+        "A major hackathon with about 1,000 participants.",
+        "Lots of events and talks across the expo.",
+        "Product pitches from attendees.",
+        "At most 3 days.",
+      ],
+    },
+  ],
+  note: "All expo details are tentative.* PAU internships begin in the same week (Mon 24 May 2027*).",
+};
 
-export function lagosToday(now: Date = new Date()): string {
-  return LAGOS_DAY.format(now);
-}
+export const SCHEDULE: ScheduleItem[] = [...ACTIVITY_WEEKS, ...EXAM_SEASON, TECH_EXPO];
 
-export function isPast(event: ClubEvent, today: string): boolean {
-  return (event.end ?? event.start) < today;
-}
-
-export function isHappening(event: ClubEvent, today: string): boolean {
-  return event.start <= today && today <= (event.end ?? event.start);
-}
-
-export function nextEvent(phases: Phase[], today: string): ClubEvent | undefined {
-  return phases
-    .flatMap((phase) => phase.events)
-    .filter((event) => event.kind !== "pause" && !isPast(event, today))
-    .toSorted((a, b) => a.start.localeCompare(b.start))[0];
-}
-
-export interface DayParts {
-  day: number;
-  weekday: string;
-  month: string;
-}
-
-export function dayParts(iso: string): DayParts {
-  const date = new Date(`${iso}T00:00:00Z`);
-  return { day: date.getUTCDate(), weekday: WEEKDAY.format(date), month: MONTH.format(date) };
-}
-
-export function shortDate(iso: string): string {
-  const { weekday, day, month } = dayParts(iso);
-  return `${weekday} ${day} ${month}`;
-}
-
-export function dateLabel(event: ClubEvent): string {
-  return event.end ? `${shortDate(event.start)} to ${shortDate(event.end)}` : shortDate(event.start);
+export function partnerMailto(eventTitle?: string): string {
+  const subject = eventTitle ? `Partner with TIC: ${eventTitle}` : "Partner with TIC";
+  const body = [
+    "Hello TIC team,",
+    "",
+    "I would like to partner with the Tech Innovation Club.",
+    "",
+    "Name:",
+    "Organisation:",
+    "Role:",
+    "Email:",
+    "Phone (optional):",
+    `Event/initiative:${eventTitle ? ` ${eventTitle}` : ""}`,
+    "How we would like to partner:",
+    "Preferred date/time:",
+    "",
+    "Thank you.",
+  ].join("\n");
+  return `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
