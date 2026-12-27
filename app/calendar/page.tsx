@@ -414,7 +414,7 @@ function HackathonPrimer({ hackathons }: { hackathons: ExternalHackathon[] }) {
                   href={hackathon.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group rounded-sm font-poppins text-base font-semibold text-primary underline decoration-primary/25 underline-offset-4 transition-colors hover:decoration-primary dark:text-gold dark:decoration-gold/30 dark:hover:decoration-gold ${FOCUS_RING}`}
+                  className={`group text-balance rounded-sm font-poppins text-base font-semibold text-primary underline decoration-primary/25 underline-offset-4 transition-colors hover:decoration-primary dark:text-gold dark:decoration-gold/30 dark:hover:decoration-gold ${FOCUS_RING}`}
                 >
                   {hackathon.name}
                   <ArrowUpRight
