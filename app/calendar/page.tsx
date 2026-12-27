@@ -406,7 +406,7 @@ function HackathonPrimer({ hackathons }: { hackathons: ExternalHackathon[] }) {
       </div>
       <ul className="mt-4 grid gap-3">
         {hackathons.map((hackathon) => {
-          const isOpen = hackathon.status.startsWith("Open");
+          const isOpen = hackathon.status === "Open now";
           return (
             <li key={hackathon.url} className="rounded-xl border border-border bg-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -414,10 +414,14 @@ function HackathonPrimer({ hackathons }: { hackathons: ExternalHackathon[] }) {
                   href={hackathon.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group inline-flex items-center gap-1.5 rounded-sm font-poppins text-base font-semibold text-primary underline decoration-primary/25 underline-offset-4 transition-colors hover:decoration-primary dark:text-gold dark:decoration-gold/30 dark:hover:decoration-gold ${FOCUS_RING}`}
+                  className={`group rounded-sm font-poppins text-base font-semibold text-primary underline decoration-primary/25 underline-offset-4 transition-colors hover:decoration-primary dark:text-gold dark:decoration-gold/30 dark:hover:decoration-gold ${FOCUS_RING}`}
                 >
                   {hackathon.name}
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRight
+                    size={15}
+                    className="ml-1 inline-block align-[-0.125em]"
+                    aria-hidden="true"
+                  />
                 </a>
                 <span
                   className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${
